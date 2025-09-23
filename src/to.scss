@@ -1,0 +1,20 @@
+.table-report {
+  td {
+    background: #e7e6e6;
+    width: 385px;
+    border: 2px solid #000;
+    font-weight: 700;
+
+    &.td-green {
+      background: #c5e0b3;
+    }
+
+    &:first-child {
+      width: 250px;
+      text-align: center;
+    }
+  }
+  tr {
+    border: 2px solid #000;
+  }
+}

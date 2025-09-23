@@ -50,6 +50,21 @@ export const FileField = ({
       const fileSizeInBytes = file.size;
       const maxSizeInBytes = maxSizePerFile * 1024 * 1024; // 25 MB em bytes
 
+      const parserdAccept = accept.split(',');
+
+      if(!parserdAccept.includes(file.type)) {
+        setErrorMaxSizeFile(
+          'O arquivo que você está tentando enviar não pode ser anexado.'
+        );
+      
+        return
+      }
+
+
+    
+
+
+
       if (fileSizeInBytes > maxSizeInBytes) {
         setErrorMaxSizeFile(
           'O arquivo que você está tentando enviar é maior que 25 MB. Por favor, selecione um arquivo menor para continuar.'

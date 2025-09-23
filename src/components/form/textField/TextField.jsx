@@ -11,23 +11,24 @@ export const TextField = ({
   onClearError,
   error,
   placeholder = '',
+  className,
   ...props
 }) => {
   const formatCurrency = value => {
-    // Remove tudo que não é dígito
-    let cleanedValue = value.replace(/\D/g, '');
+    const regex = /[^\d.]+|(?<=\..*)\./g;
 
-    // Converte para número e formata com separador de milhar e decimais
+    let parseValue = isNaN(value) ? value.replace(regex, '') : value;
+
     let formattedValue = new Intl.NumberFormat('pt-BR', {
       style: 'currency',
       currency: 'BRL',
-      minimumFractionDigits: 2,
-    }).format(cleanedValue / 100); // Divide por 100 para ajustar centavos
+    });
 
-    return formattedValue;
+    return formattedValue.format(+parseValue);
   };
+
   const valueFormated =
-    type === 'money' ? formatCurrency(value) : type === 'number' ? value.replaceAll(/\D/g, '') : value;
+    type === 'currency' ? formatCurrency(value) : type === 'number' ? value.replaceAll(/\D/g, '') : value;
 
   return (
     <div className="un-container-text-field d-flex flex-column gap-2 w-100" data-error={!!error}>
@@ -37,10 +38,9 @@ export const TextField = ({
         </label>
       )}
       <div className="w-100 d-flex align-items-center gap-1">
-        <span className="material-symbols-outlined">search</span>
         <input
           disabled={disabled}
-          className="input-text bg-white align-items-center d-flex gap-4 py-2 px-3 "
+          className="input-text bg-white align-items-center d-flex gap-4 py-2 px-3 w-100"
           type={'text'}
           id={name}
           name={name}

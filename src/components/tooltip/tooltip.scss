@@ -1,27 +1,62 @@
-.un-tooltip {
-  position: relative;
-  width: max-content;
+.un-tooltip-box {
+  position: fixed;
+  background: #333;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  white-space: nowrap;
+  z-index: 9999;
+  opacity: 0.95;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
 
-  &::after {
-    content: attr(data-title);
+  .tooltip-arrow {
     position: absolute;
-    z-index: 1000;
-    background: rgba(0, 0, 0, 0.884);
-    color: white;
-    border-radius: 4px;
-    width: max-content;
-    top: -100%;
-    right: 0;
-    padding: 4px;
-    visibility: hidden;
-    opacity: 0;
+    width: 10px;
+    height: 10px;
+    background: #333;
+    transform: rotate(45deg);
+    border-radius: 2px; // 🔥 deixa os cantos da seta arredondados
   }
 
-  &:hover {
-    &::after {
-      opacity: 1;
-      transition: opacity ease-in-out 0.3s;
-      visibility: visible;
+  &.tooltip-top {
+    transform: translate(-50%, -100%);
+
+    .tooltip-arrow {
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+    }
+  }
+
+  &.tooltip-bottom {
+    transform: translate(-50%, 0);
+
+    .tooltip-arrow {
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+    }
+  }
+
+  &.tooltip-left {
+    transform: translate(-100%, -50%);
+
+    .tooltip-arrow {
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%) rotate(45deg);
+    }
+  }
+
+  &.tooltip-right {
+    transform: translate(0, -50%);
+
+    .tooltip-arrow {
+      left: -6px;
+      top: 50%;
+      transform: translateY(-50%) rotate(45deg);
     }
   }
 }

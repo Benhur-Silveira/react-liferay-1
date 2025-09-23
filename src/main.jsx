@@ -1,15 +1,15 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './assets/css/class.css';
-import './assets/css/styles.css';
-import '@clayui/css/lib/css/atlas.css';
-import './main.scss';
-import { App } from './pages/app';
-import { AppTest } from './pages/teste';
+import "@clayui/css/lib/css/atlas.css";
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "./assets/css/class.css";
+import "./assets/css/styles.css";
+import "./main.scss";
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <App />
-    {/* <AppTest /> */}
+    {/* <AppPreferencias /> */}
+    {/* <ExportPDF /> */}
+
+    {/* <AppDrag /> */}
   </React.StrictMode>
 );

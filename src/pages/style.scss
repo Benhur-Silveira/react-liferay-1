@@ -304,3 +304,29 @@
     }
   }
 }
+
+.card-type-form {
+  display: flex;
+  padding: 20px;
+  flex: 1 0 0;
+  border-radius: 8px;
+  border: 1px solid var(--secondary-secondary-l-3, #dedede);
+  cursor: pointer;
+  outline: none;
+
+  background: var(--light-white, #fff);
+  span {
+    color: var(--primary-primary-d-1, #00804d);
+    font-family: 'Unimed Sans';
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 120%; /* 21.6px */
+  }
+
+  &[data-selected='true'],
+  &:focus,
+  &:focus-within {
+    border: 3px solid var(--primary-primary, #00995c);
+  }
+}

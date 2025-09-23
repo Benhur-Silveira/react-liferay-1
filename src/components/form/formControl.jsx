@@ -1,5 +1,5 @@
-import './main.scss';
+import "./main.scss";
 
-export const FormControl = ({ children, className = '' }) => {
-  return <div className={`un-form-control ${className}`}>{children}</div>;
+export const FormControl = ({ children, className = "" }) => {
+	return <div className={`un-form-control ${className}`}>{children}</div>;
 };

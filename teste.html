@@ -1,0 +1,482 @@
+<meta
+  http-equiv="Content-type"
+  content="text/html; charset=UTF-8"
+/><!-- <script type="" src="https://www.google.com/recaptcha/api.js"></script> --><!-- <script type="" src="https://www.google.com/recaptcha/enterprise.js"></script> -->
+<script
+  src="https://www.google.com/recaptcha/enterprise.js"
+  async
+  defer
+></script>
+<script
+  type=""
+  src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"
+></script>
+<script
+  type=""
+  src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"
+></script>
+<script type="">
+  function timestamp() {
+    var response = document.getElementById("g-recaptcha-response");
+    if (response == null || response.value.trim() == "") {
+      var elems = JSON.parse(
+        document.getElementsByName("captcha_settings")[0].value
+      );
+      elems["ts"] = JSON.stringify(new Date().getTime());
+      document.getElementsByName("captcha_settings")[0].value =
+        JSON.stringify(elems);
+    }
+  }
+  setInterval(timestamp, 500);
+</script>
+<script type="">
+  function splitName(txtid) {
+    var originalValue = document.getElementById("name").value.trim();
+
+    if (originalValue.includes(" ")) {
+      var firstName = originalValue.substring(0, originalValue.indexOf(" "));
+      var lastName = originalValue
+        .substring(originalValue.indexOf(" ") + 1)
+        .trim();
+    } else {
+      var firstName = "";
+      var lastName = originalValue;
+    }
+
+    document.getElementById("first_name").value = firstName;
+    document.getElementById("last_name").value = lastName;
+  }
+</script>
+<form
+  action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&amp;orgId=00D8b0000014Bkr"
+  class="form-salesforce d-flex flex-column gap-6 form-contato-salesforce"
+  method="POST"
+>
+  <input
+    name="captcha_settings"
+    type="hidden"
+    value='{"keyname":"SalesForce_reCAPTCH","fallback":"true","orgId":"00D8b0000014Bkr","ts":"1757442845341"}'
+  />
+  <input name="oid" type="hidden" value="00D8b0000014Bkr" />
+  <input
+    name="retURL"
+    type="hidden"
+    value="https://www.unimednacional.coop.br/site/nossos-planos"
+  />
+  <input
+    id="first_name"
+    maxlength="40"
+    name="first_name"
+    size="20"
+    type="hidden"
+  />
+  <input
+    id="last_name"
+    maxlength="80"
+    name="last_name"
+    size="20"
+    type="hidden"
+  />
+  <input
+    id="origem"
+    maxlength="80"
+    name="origem"
+    size="20"
+    type="hidden"
+    value="Site Institucional"
+  />
+  <select
+    aria-label="Origem do Lead"
+    class="d-none"
+    data-uw-hidden-control="hidden-control-element"
+    data-uw-rm-form="fx"
+    id="00N8b00000HuRjj"
+    name="00N8b00000HuRjj"
+    title="Origem do Lead"
+    type="hidden"
+  >
+    <option selected="selected" value="Site institucional">
+      Site institucional
+    </option>
+  </select>
+  <select
+    aria-label="Classificação do Lead"
+    class="d-none"
+    data-uw-hidden-control="hidden-control-element"
+    data-uw-rm-form="fx"
+    id="00N8b00000DWKRE"
+    name="00N8b00000DWKRE"
+    title="Classificação do Lead"
+    type="hidden"
+  >
+    <option value="">--None--</option>
+    <option value="Adesão">Adesão</option>
+    <option value="Pessoa Física">Pessoa Física</option>
+    <option value="Pessoa Jurídica">Pessoa Jurídica</option>
+  </select>
+  <div>
+    <label class="title" for="first_name">Nome completo</label>
+    <div class="position-relative">
+      <input
+        aria-label="Seu nome completo"
+        aria-required="true"
+        class="form-control w-100"
+        data-uw-rm-form="fx"
+        id="name"
+        maxlength="120"
+        name="name"
+        placeholder="Seu nome completo"
+        required=""
+        size="20"
+        type="text"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label class="title" for="email">Email</label>
+
+    <div class="position-relative">
+      <input
+        class="form-control w-100 email-salesforce"
+        data-uw-rm-form="nfx"
+        id="email"
+        maxlength="80"
+        name="email"
+        placeholder="Seu melhor e-mail para contato"
+        required=""
+        size="20"
+        type="text"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label class="title" for="phone">Telefone</label>
+
+    <div class="d-flex position-relative row">
+      <div class="col-md w-100">
+        <input
+          class="form-control w-100 phone-salesforce"
+          data-uw-rm-form="nfx"
+          id="phone"
+          maxlength="15"
+          name="phone"
+          placeholder="(00) 00000-0000"
+          required=""
+          size="20"
+          type="text"
+        />
+      </div>
+
+      <div class="col-md d-flex mt-2 w-100">
+        <input
+          aria-label="Este telefone é WhatsApp"
+          class="mr-2 mt-1"
+          data-uw-rm-form="fx"
+          id="00N8b00000DWKRK"
+          name="00N8b00000DWKRK"
+          type="checkbox"
+          value="1"
+        />
+        <label class="title mb-0">Este telefone é WhatsApp</label>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <label class="title">Quantidade de Vidas:</label>
+
+    <div class="position-relative">
+      <input
+        aria-label="Digite a quantidade de vidas"
+        aria-required="true"
+        class="form-control w-100"
+        data-uw-rm-form="fx"
+        id="00N8b00000DWKRQ"
+        name="00N8b00000DWKRQ"
+        placeholder="Digite a quantidade de vidas"
+        required=""
+        size="20"
+        type="text"
+      />
+    </div>
+  </div>
+
+  <div class="form-group mb-0">
+    <label class="title" for="state">Estado:</label>
+
+    <div class="position-relative">
+      <select
+        class="form-control w-100"
+        data-uw-rm-form="nfx"
+        id="state"
+        name="state"
+        required=""
+      >
+        <option value="">Selecione</option>
+        <option value="AC">Acre</option>
+        <option value="AL">Alagoas</option>
+        <option value="AP">Amapá</option>
+        <option value="AM">Amazonas</option>
+        <option value="BA">Bahia</option>
+        <option value="CE">Ceará</option>
+        <option value="DF">Distrito Federal</option>
+        <option value="ES">Espírito Santo</option>
+        <option value="GO">Goiás</option>
+        <option value="MA">Maranhão</option>
+        <option value="MT">Mato Grosso</option>
+        <option value="MS">Mato Grosso do Sul</option>
+        <option value="MG">Minas Gerais</option>
+        <option value="PA">Pará</option>
+        <option value="PB">Paraíba</option>
+        <option value="PR">Paraná</option>
+        <option value="PE">Pernambuco</option>
+        <option value="PI">Piauí</option>
+        <option value="RJ">Rio de Janeiro</option>
+        <option value="RN">Rio Grande do Norte</option>
+        <option value="RS">Rio Grande do Sul</option>
+        <option value="RO">Rondônia</option>
+        <option value="RR">Roraima</option>
+        <option value="SC">Santa Catarina</option>
+        <option value="SP">São Paulo</option>
+        <option value="SE">Sergipe</option>
+        <option value="TO">Tocantins</option>
+        <option value="AC">Acre</option>
+        <option value="AL">Alagoas</option>
+        <option value="AP">Amapá</option>
+        <option value="AM">Amazonas</option>
+        <option value="BA">Bahia</option>
+        <option value="CE">Ceará</option>
+        <option value="DF">Distrito Federal</option>
+        <option value="ES">Espírito Santo</option>
+        <option value="GO">Goiás</option>
+        <option value="MA">Maranhão</option>
+        <option value="MT">Mato Grosso</option>
+        <option value="MS">Mato Grosso do Sul</option>
+        <option value="MG">Minas Gerais</option>
+        <option value="PA">Pará</option>
+        <option value="PB">Paraíba</option>
+        <option value="PR">Paraná</option>
+        <option value="PE">Pernambuco</option>
+        <option value="PI">Piauí</option>
+        <option value="RJ">Rio de Janeiro</option>
+        <option value="RN">Rio Grande do Norte</option>
+        <option value="RS">Rio Grande do Sul</option>
+        <option value="RO">Rondônia</option>
+        <option value="RR">Roraima</option>
+        <option value="SC">Santa Catarina</option>
+        <option value="SP">São Paulo</option>
+        <option value="SE">Sergipe</option>
+        <option value="TO">Tocantins</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group mb-0">
+    <label class="title" for="city">Cidade</label>
+
+    <div class="position-relative">
+      <select
+        class="form-control w-100"
+        data-uw-rm-form="nfx"
+        id="city"
+        name="city"
+        required=""
+      >
+        <option value="">Selecione</option>
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label class="title">Tem CNPJ?</label>
+
+    <div class="position-relative">
+      <div
+        class="custom-control custom-radio custom-control-inline custom-control-outside"
+      >
+        <input
+          aria-label="Radio button"
+          aria-required="true"
+          class="custom-control-input"
+          data-uw-hidden-control="hidden-control-element"
+          data-uw-rm-form="fx"
+          name="cnpj"
+          required=""
+          role="radio"
+          type="radio"
+          value="sim"
+        />
+        <span class="custom-control-label">
+          <span class="custom-control-label-text">Sim</span>
+        </span>
+      </div>
+
+      <div
+        class="custom-control custom-radio custom-control-inline custom-control-outside"
+      >
+        <input
+          aria-label="Radio button"
+          aria-required="true"
+          class="custom-control-input"
+          data-uw-hidden-control="hidden-control-element"
+          data-uw-rm-form="fx"
+          name="cnpj"
+          required=""
+          role="radio"
+          type="radio"
+          value="nao"
+        />
+        <span class="custom-control-label">
+          <span class="custom-control-label-text">Não</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex position-relative">
+    <input
+      class="mr-2 mt-1 opt-in-input"
+      data-uw-rm-form="nfx"
+      id="00NSG00000D8ipB"
+      name="00NSG00000D8ipB"
+      required=""
+      type="checkbox"
+      value="1"
+    />
+    <label class="title mb-0" for="00NSG00000D8ipB">
+      Estou ciente que os meus dados pessoais fornecidos a partir do formulário
+      acima serão tratados pela Unimed CNU e seus parceiros, com a finalidade de
+      comuniação comercial sobre os nossos Planos e serviços.
+    </label>
+  </div>
+
+  <div
+    class="g-recaptcha"
+    data-action="LOGIN"
+    data-sitekey="6Lel4iwqAAAAAO3i83edD211TYZbMXaXsa_s2aag"
+  >
+     
+  </div>
+  <input
+    aria-label="Submit button"
+    class="btn-enviar w-100 mt-2"
+    data-uw-rm-form="fx"
+    name="submit"
+    type="submit"
+    value="Enviar"
+  />&nbsp;
+</form>
+<script type="">
+  $(".phone-salesforce").mask("(00) 00000-0000", {
+    onKeyPress: function (val, e, field, options) {
+      field.mask(
+        val.length > 14 ? "(00) 00000-0000" : "(00) 0000-00009",
+        options
+      );
+    },
+  });
+
+  function updateLeadClassification() {
+    const $cnpjRadios = $('input[name="cnpj"]');
+    const $leadClassificationSelect = $("#00N8b00000DWKRE");
+
+    $cnpjRadios.each(function () {
+      $(this).on("change", function () {
+        if (this.value === "sim") {
+          $leadClassificationSelect.val("Pessoa Jurídica");
+        } else if (this.value === "nao") {
+          $leadClassificationSelect.val("Adesão");
+        }
+      });
+    });
+  }
+
+  $(document).ready(function () {
+    console.log("Document is ready");
+
+    updateLeadClassification();
+
+    populateUFs();
+
+    $(".form-contato-salesforce").on("submit", function (event) {
+      console.log("Form submit event triggered");
+
+      if (!$(this).valid()) {
+        console.log("Form validation failed");
+        event.preventDefault();
+      } else {
+        console.log("Form validation passed");
+
+        // Remove phone mask before submitting
+        const phoneField = $("#phone");
+        phoneField.val(phoneField.cleanVal());
+      }
+    });
+  });
+
+  $.validator.addMethod(
+    "Cemail",
+    function (value, element) {
+      let regex =
+        /^([a-zA-Z0-9_.+-])+\@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{2,4})+$/;
+      return regex.test(value);
+    },
+    "E-mail inválido"
+  );
+
+  $.validator.messages.required = "Campo obrigatorio";
+
+  //Validação simples
+  $(".form-contato-salesforce").validate({
+    messages: {
+      first_name: "Campo obrigatório",
+      email: {
+        required: "Campo obrigatório",
+      },
+    },
+  });
+
+  function populateUFs() {
+    $.getJSON(
+      "https://servicodados.ibge.gov.br/api/v1/localidades/estados",
+      function (data) {
+        const $ufSelect = $("#state");
+        data.sort((a, b) => a.nome.localeCompare(b.nome));
+        $.each(data, function (key, val) {
+          $ufSelect.append(`<option value="${val.sigla}">${val.nome}</option>`);
+        });
+      }
+    );
+  }
+
+  function populatecitys(uf) {
+    $.getJSON(
+      `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios`,
+      function (data) {
+        const $citySelect = $("#city");
+        $citySelect.empty().append('<option value="">Selecione</option>');
+        data.sort((a, b) => a.nome.localeCompare(b.nome));
+        $.each(data, function (key, val) {
+          $citySelect.append(
+            `<option value="${val.nome}">${val.nome}</option>`
+          );
+        });
+      }
+    );
+  }
+
+  $("#state").on("change", function () {
+    const uf = $(this).val();
+    if (uf) {
+      populatecitys(uf);
+    } else {
+      $("#city").empty().append('<option value="">Selecione</option>');
+    }
+  });
+
+  $(document).ready(function () {
+    populateUFs();
+  });
+</script>
