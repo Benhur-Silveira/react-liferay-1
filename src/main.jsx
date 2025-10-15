@@ -4,12 +4,10 @@ import ReactDOM from "react-dom/client";
 import "./assets/css/class.css";
 import "./assets/css/styles.css";
 import "./main.scss";
+import { App } from "./pages/app";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    {/* <AppPreferencias /> */}
-    {/* <ExportPDF /> */}
-
-    {/* <AppDrag /> */}
+    <App />
   </React.StrictMode>
 );

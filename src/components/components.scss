@@ -1,0 +1,110 @@
+.un-container-search-field {
+  .container-input-search {
+    display: flex;
+    padding: 2px 16px;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 8px;
+    flex: 1 0 0;
+    border-radius: 8px;
+    border: 1px solid var(--secondary-secondary-l-2, #c4c4c4);
+    background: var(--light-white, #fff);
+
+    span {
+      color: #808080;
+    }
+
+    &:has(.un-input-search:focus-visible) {
+      // border-color: #000;
+      // border-width: 2px;
+      outline: 1px solid #000;
+    }
+
+    .un-input-search {
+      outline: none;
+      border: none;
+      height: 100%;
+      padding: 6px 0;
+    }
+
+    .search-loading {
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+      border: 3px solid #00995c;
+      border-bottom-color: #fff;
+      padding: 6px;
+      animation: spin 1s linear infinite;
+      -webkit-animation: spin-btn 1s linear infinite;
+
+      @media (max-width: 280.98px) {
+        padding: 8px;
+      }
+    }
+
+    @keyframes spin-btn {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 380.98px) {
+      padding: 2px 4px;
+      gap: 0;
+
+      div {
+        &:has(input) {
+          gap: 1px !important;
+        }
+      }
+    }
+  }
+
+  .results {
+    position: absolute;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0px 6px 20px 0px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    z-index: 5;
+
+    .conatiner-result-item {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+
+      &:first-child {
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+      }
+
+      &:last-child {
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
+      }
+
+      &:hover {
+        background: #f7f7f7;
+        cursor: pointer;
+      }
+    }
+
+    .divider {
+      margin: 0 20px;
+      height: 1px;
+      background: #c4c4c4;
+
+      &:first-child {
+        display: none;
+      }
+    }
+  }
+}
+
+.w-content {
+  width: fit-content;
+}
+
+.ihuuu {
+  border: 4px solid yellow;
+}
